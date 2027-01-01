@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZARA AI — Free Access</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0b0f19; color: #f1f5f9; margin: 0; padding: 24px; }
+    .card { max-width: 460px; margin: 24px auto; background: #131b2e; border: 1px solid #263354; border-radius: 16px; padding: 22px; }
+    .step { border-left: 3px solid #38bdf8; padding-left: 14px; margin: 18px 0; }
+    .btn { display: block; width: 100%; text-align: center; padding: 13px 16px; border-radius: 10px; text-decoration: none; font-weight: 700; border: 0; cursor: pointer; margin-top: 10px; box-sizing: border-box; }
+    .btn-yt { background: #ef4444; color: #fff; }
+    .btn-ok { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+    .btn-dl { background: #22c55e; color: #052e16; }
+    .muted { color: #94a3b8; font-size: 13px; line-height: 1.45; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>ZARA AI — Free Personal Assistant</h2>
+    <p class="muted">3 simple steps mein access unlock karein. Facebook se aaye hain toh niche se start karein.</p>
+
+    <div class="step">
+      <strong>1. YouTube Channel Subscribe Karein</strong>
+      <p class="muted">App mein khule toh wahi subscribe karein taaki sign-in problem na aaye.</p>
+      <a id="ytBtn" class="btn btn-yt" href="https://www.youtube.com/@ZARA-A-I?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube App</a>
+    </div>
+
+    <div class="step">
+      <strong>2. Subscribe Confirm Karein</strong>
+      <button id="confirmBtn" class="btn btn-ok" type="button">Maine Subscribe Kar Liya</button>
+    </div>
+
+    <div class="step">
+      <strong>3. Free ZARA AI Access</strong>
+      <div id="lockedBox" class="muted">Step 2 ke baad download button unlock hoga.</div>
+      <a id="dlBtn" class="btn btn-dl hidden" href="https://drive.google.com/file/d/17j8eIPTap85lXE9xjL0SG_M42Q-drqaQ/view?usp=drivesdk" target="_blank" rel="noopener">Download ZARA AI (Free)</a>
+    </div>
+  </div>
+
+  <script>
+    const webUrl = "https://www.youtube.com/@ZARA-A-I?sub_confirmation=1";
+    const intentUrl =
+      "intent://www.youtube.com/@ZARA-A-I?sub_confirmation=1" +
+      "#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" +
+      encodeURIComponent(webUrl) +
+      ";end";
+
+    const ytBtn = document.getElementById("ytBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const dlBtn = document.getElementById("dlBtn");
+    const lockedBox = document.getElementById("lockedBox");
+
+    ytBtn.addEventListener("click", (e) => {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        e.preventDefault();
+        window.location.href = intentUrl;
+        setTimeout(() => {
+          window.open(webUrl, "_blank", "noopener");
+        }, 1200);
+      }
+    });
+
+    confirmBtn.addEventListener("click", () => {
+      lockedBox.classList.add("hidden");
+      dlBtn.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

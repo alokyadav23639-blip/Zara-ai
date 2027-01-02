@@ -8,7 +8,7 @@
     :root {
       --bg: #070707; --card: #12110e; --border: #3a3118;
       --gold: #e6c670; --gold-dark: #b68d2e; --text: #f5f1e6;
-      --muted: #9e9784; --green: #25d366;
+      --muted: #9e9784; --green: #25d366; --yt: #ff0033;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
@@ -17,6 +17,8 @@
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold); }
     .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#111; display:grid; place-items:center; font-weight:900; }
     .btn-gold { background:linear-gradient(135deg,#f3dc93,#c99d3b); color:#111; border:none; border-radius:10px; padding:11px 16px; font-weight:800; text-decoration:none; display:inline-block; text-align:center; cursor:pointer; }
+    .btn-yt { display:block; width:100%; background:var(--yt); color:#fff; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; margin-top:8px; }
+    .btn-outline { display:block; width:100%; background:transparent; color:var(--gold); border:1px solid var(--border); text-align:center; padding:10px; border-radius:10px; font-weight:700; margin-top:8px; cursor:pointer; }
     .wrap { max-width:480px; margin:0 auto; padding:20px 16px; }
     .hero { text-align:center; margin-bottom:20px; }
     .hero h1 { font-size:30px; line-height:1.15; margin:10px 0; }
@@ -77,7 +79,13 @@
 
       <div class="ready" id="readyBox">
         <pre id="out"></pre>
-        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbCAjPq2ER6ZXo6luh43" target="_blank">WhatsApp Channel Join Karo</a>
+        <a id="ytBtn" class="btn-yt" href="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1" target="_blank" onclick="ytDone=true">
+          1. Pehle YouTube Channel Subscribe Karo
+        </a>
+        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbCAjPq2ER6ZXo6luh43" target="_blank" onclick="return checkYT()">
+          2. WhatsApp Channel Join Karo
+        </a>
+        <button class="btn-outline" onclick="copyOrder()">Details Copy Karo</button>
       </div>
     </div>
   </div>
@@ -87,7 +95,10 @@
   </div>
   <script>
     const UPI="9125711458@ybl";
-    let plan="ZARA AI Full", amt=4999;
+    const YT_URL="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1"; // Apna channel link daalo
+    let plan="ZARA AI Full", amt=4999, ytDone=false;
+    document.getElementById("ytBtn").href=YT_URL;
+
     function pick(p,a){
       plan=p; amt=a;
       document.getElementById("c1").classList.toggle("active",a===199);
@@ -96,14 +107,31 @@
       document.getElementById("bAmt").innerText="₹"+a;
       document.getElementById("bPlan").innerText=p;
       document.getElementById("upiBtn").href="upi://pay?pa="+UPI+"&pn=ZARA%20AI&am="+a+"&cu=INR";
+      if(document.getElementById("readyBox").style.display==="block"){
+        renderOrder();
+      }
       document.getElementById("order").scrollIntoView({behavior:"smooth"});
     }
     function copyText(t,m){ navigator.clipboard?.writeText(t); alert(m); }
+    function renderOrder(){
+      const n=nEl.value.trim(), p=pEl.value.trim(), u=uEl.value.trim();
+      document.getElementById("out").innerText=`ZARA AI Order — ₹${amt}\nPlan: ${plan}\nNaam: ${n}\nWhatsApp: ${p}\nUTR: ${u}`;
+    }
     function makeOrder(){
       const n=nEl.value.trim(), p=pEl.value.trim(), u=uEl.value.trim();
       if(!n||!p||!u) return alert("Teeno details bharo.");
-      document.getElementById("out").innerText=`ZARA AI Order — ₹${amt}\nPlan: ${plan}\nNaam: ${n}\nWhatsApp: ${p}\nUTR: ${u}`;
+      renderOrder();
       document.getElementById("readyBox").style.display="block";
+    }
+    function checkYT(){
+      if(!ytDone){
+        alert("Pehle YouTube channel subscribe karo, uske baad WhatsApp Channel join hoga.");
+        return false;
+      }
+      return true;
+    }
+    function copyOrder(){
+      copyText(document.getElementById("out").innerText, "Order details copy ho gayi");
     }
     const nEl=document.getElementById("n"), pEl=document.getElementById("p"), uEl=document.getElementById("u");
     pick(plan,amt);

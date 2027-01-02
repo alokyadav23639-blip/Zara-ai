@@ -17,7 +17,7 @@
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold); }
     .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#111; display:grid; place-items:center; font-weight:900; }
     .btn-gold { background:linear-gradient(135deg,#f3dc93,#c99d3b); color:#111; border:none; border-radius:10px; padding:11px 16px; font-weight:800; text-decoration:none; display:inline-block; text-align:center; cursor:pointer; }
-    .btn-yt { display:block; width:100%; background:var(--yt); color:#fff; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; margin-top:8px; }
+    .btn-yt { display:block; width:100%; background:var(--yt); color:#fff; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; margin-top:10px; cursor:pointer; }
     .btn-outline { display:block; width:100%; background:transparent; color:var(--gold); border:1px solid var(--border); text-align:center; padding:10px; border-radius:10px; font-weight:700; margin-top:8px; cursor:pointer; }
     .wrap { max-width:480px; margin:0 auto; padding:20px 16px; }
     .hero { text-align:center; margin-bottom:20px; }
@@ -35,14 +35,55 @@
     pre { white-space:pre-wrap; font-size:12px; color:#d8f8e1; margin:8px 0; }
     .btn-wa { display:block; width:100%; background:var(--green); color:#05200e; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:900; margin-top:8px; }
     .bar { position:fixed; bottom:0; left:0; right:0; background:#0c0b09f5; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; padding:10px 16px; }
+
+    /* Popup Overlay */
+    .popup-bg {
+      position:fixed; inset:0; z-index:999;
+      background:rgba(0,0,0,0.92);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+    .popup-box {
+      width:100%; max-width:360px;
+      background:var(--card); border:1.5px solid var(--gold);
+      border-radius:18px; padding:22px 18px; text-align:center;
+      box-shadow:0 0 28px rgba(230,198,112,0.18);
+    }
+    .popup-box h2 { color:var(--gold); font-size:21px; margin-bottom:8px; }
+    .popup-box p { color:var(--muted); font-size:13px; margin-bottom:16px; }
+    .btn-continue {
+      width:100%; margin-top:10px; padding:11px; border-radius:10px;
+      border:1px solid var(--border); background:#1d1b16; color:var(--muted);
+      font-weight:700; cursor:not-allowed;
+    }
+    .btn-continue.unlocked {
+      background:linear-gradient(135deg,#f3dc93,#c99d3b);
+      color:#111; border:none; cursor:pointer;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Welcome YouTube Subscribe Popup -->
+  <div class="popup-bg" id="ytPopup">
+    <div class="popup-box">
+      <div class="logo" style="margin:0 auto 12px;width:42px;height:42px;font-size:20px;">Z</div>
+      <h2>YouTube Channel Subscribe Kar Lo Dost!</h2>
+      <p>ZARA AI Store kholne se pehle hamara YouTube channel subscribe karo taaki naye updates aur APK guide milti rahe.</p>
+      <a id="ytPopupLink" class="btn-yt" href="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1" target="_blank" onclick="unlockSite()">
+        1. YouTube Channel Subscribe Karo
+      </a>
+      <button id="continueBtn" class="btn-continue" onclick="closePopup()" disabled>
+        2. Maine Subscribe Kar Liya — Site Kholo
+      </button>
+    </div>
+  </div>
+
   <div class="top-bar">2 APK LIVE · STARTER ₹199 · ZARA AI ₹4,999 · ONE-TIME</div>
   <header>
     <div class="brand"><div class="logo">Z</div><span>ZARA AI</span></div>
     <a href="#order" class="btn-gold">Get Now</a>
   </header>
+
   <div class="wrap">
     <div class="hero">
       <div class="muted">4.13 MB APK · Android 6.0+</div>
@@ -79,25 +120,34 @@
 
       <div class="ready" id="readyBox">
         <pre id="out"></pre>
-        <a id="ytBtn" class="btn-yt" href="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1" target="_blank" onclick="ytDone=true">
-          1. Pehle YouTube Channel Subscribe Karo
-        </a>
-        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbCAjPq2ER6ZXo6luh43" target="_blank" onclick="return checkYT()">
-          2. WhatsApp Channel Join Karo
+        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbCAjPq2ER6ZXo6luh43" target="_blank">
+          WhatsApp Channel Join Karo
         </a>
         <button class="btn-outline" onclick="copyOrder()">Details Copy Karo</button>
       </div>
     </div>
   </div>
+
   <div class="bar">
     <div><b id="bAmt" style="color:var(--gold)">₹4,999</b><div class="muted" id="bPlan">ZARA AI Full</div></div>
     <a href="#order" class="btn-gold">Get Now</a>
   </div>
+
   <script>
     const UPI="9125711458@ybl";
-    const YT_URL="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1"; // Apna channel link daalo
-    let plan="ZARA AI Full", amt=4999, ytDone=false;
-    document.getElementById("ytBtn").href=YT_URL;
+    const YT_URL="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1"; // Apna channel link yahan daalo
+    let plan="ZARA AI Full", amt=4999;
+
+    document.getElementById("ytPopupLink").href=YT_URL;
+
+    function unlockSite(){
+      const btn=document.getElementById("continueBtn");
+      btn.disabled=false;
+      btn.classList.add("unlocked");
+    }
+    function closePopup(){
+      document.getElementById("ytPopup").style.display="none";
+    }
 
     function pick(p,a){
       plan=p; amt=a;
@@ -122,13 +172,6 @@
       if(!n||!p||!u) return alert("Teeno details bharo.");
       renderOrder();
       document.getElementById("readyBox").style.display="block";
-    }
-    function checkYT(){
-      if(!ytDone){
-        alert("Pehle YouTube channel subscribe karo, uske baad WhatsApp Channel join hoga.");
-        return false;
-      }
-      return true;
     }
     function copyOrder(){
       copyText(document.getElementById("out").innerText, "Order details copy ho gayi");

@@ -17,7 +17,7 @@
     .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold); }
     .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#111; display:grid; place-items:center; font-weight:900; }
     .btn-gold { background:linear-gradient(135deg,#f3dc93,#c99d3b); color:#111; border:none; border-radius:10px; padding:11px 16px; font-weight:800; text-decoration:none; display:inline-block; text-align:center; cursor:pointer; }
-    .btn-yt { display:block; width:100%; background:var(--yt); color:#fff; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:800; margin-top:10px; cursor:pointer; }
+    .btn-yt { display:block; width:100%; background:var(--yt); color:#fff; text-align:center; text-decoration:none; padding:12px; border:none; border-radius:10px; font-weight:800; margin-top:10px; cursor:pointer; font-size:14px; }
     .btn-outline { display:block; width:100%; background:transparent; color:var(--gold); border:1px solid var(--border); text-align:center; padding:10px; border-radius:10px; font-weight:700; margin-top:8px; cursor:pointer; }
     .wrap { max-width:480px; margin:0 auto; padding:20px 16px; }
     .hero { text-align:center; margin-bottom:20px; }
@@ -36,7 +36,6 @@
     .btn-wa { display:block; width:100%; background:var(--green); color:#05200e; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:900; margin-top:8px; }
     .bar { position:fixed; bottom:0; left:0; right:0; background:#0c0b09f5; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; padding:10px 16px; }
 
-    /* Popup Overlay */
     .popup-bg {
       position:fixed; inset:0; z-index:999;
       background:rgba(0,0,0,0.92);
@@ -63,16 +62,15 @@
 </head>
 <body>
 
-  <!-- Welcome YouTube Subscribe Popup -->
   <div class="popup-bg" id="ytPopup">
     <div class="popup-box">
       <div class="logo" style="margin:0 auto 12px;width:42px;height:42px;font-size:20px;">Z</div>
       <h2>YouTube Channel Subscribe Kar Lo Dost!</h2>
       <p>ZARA AI Store kholne se pehle hamara YouTube channel subscribe karo taaki naye updates aur APK guide milti rahe.</p>
-      <a id="ytPopupLink" class="btn-yt" href="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1" target="_blank" onclick="unlockSite()">
-        1. YouTube Channel Subscribe Karo
-      </a>
-      <button id="continueBtn" class="btn-continue" onclick="closePopup()" disabled>
+      <button type="button" class="btn-yt" onclick="openYouTubeApp()">
+        1. YouTube App Mein Subscribe Karo
+      </button>
+      <button type="button" id="continueBtn" class="btn-continue" onclick="closePopup()" disabled>
         2. Maine Subscribe Kar Liya — Site Kholo
       </button>
     </div>
@@ -134,50 +132,61 @@
   </div>
 
   <script>
-    const UPI="9125711458@ybl";
-    const YT_URL="https://www.youtube.com/@YOUR_CHANNEL_HANDLE?sub_confirmation=1"; // Apna channel link yahan daalo
-    let plan="ZARA AI Full", amt=4999;
+    const UPI = "9125711458@ybl";
+    const YT_HANDLE = "YOUR_CHANNEL_HANDLE"; // Bina @ ke apna handle daalo
+    const YT_WEB_URL = `https://www.youtube.com/@${YT_HANDLE}?sub_confirmation=1`;
+    let plan = "ZARA AI Full", amt = 4999;
 
-    document.getElementById("ytPopupLink").href=YT_URL;
-
-    function unlockSite(){
-      const btn=document.getElementById("continueBtn");
-      btn.disabled=false;
+    function unlockSite() {
+      const btn = document.getElementById("continueBtn");
+      btn.disabled = false;
       btn.classList.add("unlocked");
     }
-    function closePopup(){
-      document.getElementById("ytPopup").style.display="none";
+
+    function openYouTubeApp() {
+      unlockSite();
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      if (isAndroid) {
+        const intentUrl = `intent://www.youtube.com/@${YT_HANDLE}?sub_confirmation=1#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(YT_WEB_URL)};end`;
+        window.location.href = intentUrl;
+      } else {
+        window.open(YT_WEB_URL, "_blank", "noopener,noreferrer");
+      }
     }
 
-    function pick(p,a){
-      plan=p; amt=a;
-      document.getElementById("c1").classList.toggle("active",a===199);
-      document.getElementById("c2").classList.toggle("active",a===4999);
-      document.getElementById("payTitle").innerText="₹"+a+" — "+p;
-      document.getElementById("bAmt").innerText="₹"+a;
-      document.getElementById("bPlan").innerText=p;
-      document.getElementById("upiBtn").href="upi://pay?pa="+UPI+"&pn=ZARA%20AI&am="+a+"&cu=INR";
-      if(document.getElementById("readyBox").style.display==="block"){
+    function closePopup() {
+      document.getElementById("ytPopup").style.display = "none";
+    }
+
+    function pick(p, a) {
+      plan = p; amt = a;
+      document.getElementById("c1").classList.toggle("active", a === 199);
+      document.getElementById("c2").classList.toggle("active", a === 4999);
+      document.getElementById("payTitle").innerText = "₹" + a + " — " + p;
+      document.getElementById("bAmt").innerText = "₹" + a;
+      document.getElementById("bPlan").innerText = p;
+      document.getElementById("upiBtn").href = "upi://pay?pa=" + UPI + "&pn=ZARA%20AI&am=" + a + "&cu=INR";
+      if (document.getElementById("readyBox").style.display === "block") {
         renderOrder();
       }
-      document.getElementById("order").scrollIntoView({behavior:"smooth"});
+      document.getElementById("order").scrollIntoView({ behavior: "smooth" });
     }
-    function copyText(t,m){ navigator.clipboard?.writeText(t); alert(m); }
-    function renderOrder(){
-      const n=nEl.value.trim(), p=pEl.value.trim(), u=uEl.value.trim();
-      document.getElementById("out").innerText=`ZARA AI Order — ₹${amt}\nPlan: ${plan}\nNaam: ${n}\nWhatsApp: ${p}\nUTR: ${u}`;
+    function copyText(t, m) { navigator.clipboard?.writeText(t); alert(m); }
+    function renderOrder() {
+      const n = nEl.value.trim(), p = pEl.value.trim(), u = uEl.value.trim();
+      document.getElementById("out").innerText = `ZARA AI Order — ₹${amt}\nPlan: ${plan}\nNaam: ${n}\nWhatsApp: ${p}\nUTR: ${u}`;
     }
-    function makeOrder(){
-      const n=nEl.value.trim(), p=pEl.value.trim(), u=uEl.value.trim();
-      if(!n||!p||!u) return alert("Teeno details bharo.");
+    function makeOrder() {
+      const n = nEl.value.trim(), p = pEl.value.trim(), u = uEl.value.trim();
+      if (!n || !p || !u) return alert("Teeno details bharo.");
       renderOrder();
-      document.getElementById("readyBox").style.display="block";
+      document.getElementById("readyBox").style.display = "block";
     }
-    function copyOrder(){
+    function copyOrder() {
       copyText(document.getElementById("out").innerText, "Order details copy ho gayi");
     }
-    const nEl=document.getElementById("n"), pEl=document.getElementById("p"), uEl=document.getElementById("u");
-    pick(plan,amt);
+    const nEl = document.getElementById("n"), pEl = document.getElementById("p"), uEl = document.getElementById("u");
+    pick(plan, amt);
   </script>
 </body>
 </html>

@@ -6,138 +6,107 @@
   <title>ZARA AI — Tumhara Apna Assistant</title>
   <style>
     :root {
-      --bg: #070707;
-      --card: #12110e;
-      --border: #3a3118;
-      --gold: #e6c670;
-      --gold-dark: #b68d2e;
-      --text: #f5f1e6;
-      --muted: #9e9784;
-      --green: #25d366;
+      --bg: #070707; --card: #12110e; --border: #3a3118;
+      --gold: #e6c670; --gold-dark: #b68d2e; --text: #f5f1e6;
+      --muted: #9e9784; --green: #25d366;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 90px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    .top-bar { background: linear-gradient(90deg,#b68d2e,#f2d98d,#b68d2e); color:#111; text-align:center; font-size:11px; font-weight:800; padding:6px; }
+    header { position:sticky; top:0; z-index:50; background:#070707ee; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; padding:12px 16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; color:var(--gold); }
+    .logo { width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:#111; display:grid; place-items:center; font-weight:900; }
+    .btn-gold { background:linear-gradient(135deg,#f3dc93,#c99d3b); color:#111; border:none; border-radius:10px; padding:11px 16px; font-weight:800; text-decoration:none; display:inline-block; text-align:center; cursor:pointer; }
+    .wrap { max-width:480px; margin:0 auto; padding:20px 16px; }
+    .hero { text-align:center; margin-bottom:20px; }
+    .hero h1 { font-size:30px; line-height:1.15; margin:10px 0; }
+    .hero h1 span { color:var(--gold); }
+    .muted { color:var(--muted); font-size:13px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .card.active { border-color:var(--gold); }
+    .price { color:var(--gold); font-size:26px; font-weight:900; margin:6px 0; }
+    .old { color:#e06c6c; text-decoration:line-through; font-size:14px; margin-right:8px; }
+    .upi-row { display:flex; justify-content:space-between; align-items:center; background:#1b1812; border:1px dashed var(--gold); border-radius:10px; padding:10px 12px; margin:10px 0; }
+    label { display:block; font-size:12px; color:var(--gold); font-weight:700; margin:10px 0 4px; }
+    input { width:100%; background:#0c0b09; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:10px 12px; }
+    .ready { display:none; background:#0f1a12; border:1px solid var(--green); border-radius:12px; padding:12px; margin-top:12px; }
+    pre { white-space:pre-wrap; font-size:12px; color:#d8f8e1; margin:8px 0; }
+    .btn-wa { display:block; width:100%; background:var(--green); color:#05200e; text-align:center; text-decoration:none; padding:12px; border-radius:10px; font-weight:900; margin-top:8px; }
+    .bar { position:fixed; bottom:0; left:0; right:0; background:#0c0b09f5; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; padding:10px 16px; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">2 APK LIVE · STARTER ₹199 · ZARA AI ₹4,999 · ONE-TIME</div>
+  <header>
+    <div class="brand"><div class="logo">Z</div><span>ZARA AI</span></div>
+    <a href="#order" class="btn-gold">Get Now</a>
+  </header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="muted">4.13 MB APK · Android 6.0+</div>
+      <h1>ZARA AI<br><span>TUMHARA APNA</span><br>ASSISTANT.</h1>
+      <p class="muted">Voice-first Android assistant. Plan chuno aur UPI se order karo.</p>
+    </div>
 
-    .top-bar {
-      background: linear-gradient(90deg, #b68d2e, #f2d98d, #b68d2e);
-      color: #111;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 10px;
-      letter-spacing: 0.4px;
-    }
+    <div class="card" id="c1">
+      <b>ZARA Mini (Starter)</b>
+      <div class="price">₹199</div>
+      <button class="btn-gold" style="width:100%" onclick="pick('ZARA Mini',199)">Select ₹199</button>
+    </div>
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 7, 7, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 1px; color: var(--gold); }
-    .logo-box {
-      width: 30px; height: 30px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #111; display: grid; place-items: center; font-weight: 900;
-    }
-    .btn-gold {
-      background: linear-gradient(135deg, #f3dc93, #c99d3b);
-      color: #111; border: none; border-radius: 10px;
-      padding: 10px 16px; font-weight: 800; font-size: 14px;
-      cursor: pointer; text-decoration: none; display: inline-block; text-align: center;
-    }
-    .btn-outline {
-      background: transparent; color: var(--gold);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px 16px; font-weight: 700; width: 100%;
-      cursor: pointer; text-decoration: none; display: block; text-align: center;
-    }
+    <div class="card active" id="c2">
+      <b>ZARA AI Full (Special Offer)</b>
+      <div class="price"><span class="old">₹15,000</span>₹4,999</div>
+      <button class="btn-gold" style="width:100%" onclick="pick('ZARA AI Full',4999)">Select ₹4,999</button>
+    </div>
 
-    .container { max-width: 480px; margin: 0 auto; padding: 20px 16px; }
+    <div class="card" id="order">
+      <div class="muted">STEP 01 — UPI PAYMENT</div>
+      <h3 id="payTitle" style="margin-top:4px;">₹4,999 — ZARA AI Full</h3>
+      <div class="upi-row">
+        <span>9125711458@ybl</span>
+        <button class="btn-gold" style="padding:6px 10px;font-size:12px;" onclick="copyText('9125711458@ybl','UPI ID copy ho gayi')">COPY</button>
+      </div>
+      <a id="upiBtn" href="#" class="btn-gold" style="width:100%">Direct UPI App se Pay Karo</a>
 
-    .badge {
-      display: inline-block; font-size: 11px; color: var(--gold);
-      border: 1px solid var(--border); padding: 4px 12px;
-      border-radius: 99px; margin-bottom: 14px; background: #15120a;
-    }
-    .hero { text-align: center; padding: 14px 0 24px; }
-    .hero h1 { font-size: 32px; line-height: 1.15; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 12px; }
-    .hero h1 span { color: var(--gold); }
-    .hero p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+      <div class="muted" style="margin-top:16px;">STEP 02 — ORDER DETAILS</div>
+      <label>Naam</label><input id="n" placeholder="Tumhara naam" />
+      <label>WhatsApp Number</label><input id="p" placeholder="10-digit number" />
+      <label>12-digit UPI UTR</label><input id="u" placeholder="Transaction ID" />
+      <button class="btn-gold" style="width:100%;margin-top:12px;" onclick="makeOrder()">Order Ready Karo</button>
 
-    .plan-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 14px; text-align: left;
+      <div class="ready" id="readyBox">
+        <pre id="out"></pre>
+        <a class="btn-wa" href="https://whatsapp.com/channel/0029VbCAjPq2ER6ZXo6luh43" target="_blank">WhatsApp Channel Join Karo</a>
+      </div>
+    </div>
+  </div>
+  <div class="bar">
+    <div><b id="bAmt" style="color:var(--gold)">₹4,999</b><div class="muted" id="bPlan">ZARA AI Full</div></div>
+    <a href="#order" class="btn-gold">Get Now</a>
+  </div>
+  <script>
+    const UPI="9125711458@ybl";
+    let plan="ZARA AI Full", amt=4999;
+    function pick(p,a){
+      plan=p; amt=a;
+      document.getElementById("c1").classList.toggle("active",a===199);
+      document.getElementById("c2").classList.toggle("active",a===4999);
+      document.getElementById("payTitle").innerText="₹"+a+" — "+p;
+      document.getElementById("bAmt").innerText="₹"+a;
+      document.getElementById("bPlan").innerText=p;
+      document.getElementById("upiBtn").href="upi://pay?pa="+UPI+"&pn=ZARA%20AI&am="+a+"&cu=INR";
+      document.getElementById("order").scrollIntoView({behavior:"smooth"});
     }
-    .plan-card.active { border-color: var(--gold); box-shadow: 0 0 18px rgba(230, 198, 112, 0.14); }
-    .plan-tag {
-      font-size: 10px; font-weight: 800; color: var(--gold);
-      border: 1px solid var(--border); padding: 3px 8px;
-      border-radius: 6px; display: inline-block; margin-bottom: 8px;
+    function copyText(t,m){ navigator.clipboard?.writeText(t); alert(m); }
+    function makeOrder(){
+      const n=nEl.value.trim(), p=pEl.value.trim(), u=uEl.value.trim();
+      if(!n||!p||!u) return alert("Teeno details bharo.");
+      document.getElementById("out").innerText=`ZARA AI Order — ₹${amt}\nPlan: ${plan}\nNaam: ${n}\nWhatsApp: ${p}\nUTR: ${u}`;
+      document.getElementById("readyBox").style.display="block";
     }
-    .plan-title { font-size: 18px; font-weight: 800; }
-    .price-row { display: flex; align-items: baseline; gap: 8px; margin: 6px 0; }
-    .old-price { color: #e06c6c; text-decoration: line-through; font-size: 15px; font-weight: 700; }
-    .price { color: var(--gold); font-size: 28px; font-weight: 900; }
-    .plan-desc { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
-
-    .trust-box {
-      border: 1px solid var(--border); background: #100e09;
-      border-radius: 10px; padding: 10px; font-size: 12px;
-      color: var(--gold); text-align: center; margin: 14px 0;
-    }
-    .checks { list-style: none; font-size: 13px; color: var(--muted); text-align: center; margin: 14px 0 22px; }
-    .checks li { margin: 4px 0; }
-
-    .section-title { text-align: center; margin: 26px 0 14px; }
-    .section-title small { color: var(--gold); letter-spacing: 1px; font-size: 11px; font-weight: 700; }
-    .section-title h2 { font-size: 24px; margin-top: 4px; }
-
-    .selector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
-    .select-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 12px; cursor: pointer;
-    }
-    .select-box.selected { border-color: var(--gold); background: #1b160b; }
-    .select-box b { display: block; font-size: 14px; }
-    .select-box span { color: var(--gold); font-weight: 800; font-size: 18px; }
-
-    .step-card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; margin-bottom: 16px;
-    }
-    .step-label { font-size: 11px; color: var(--gold); font-weight: 800; letter-spacing: 0.6px; }
-    .step-card h3 { font-size: 20px; margin: 6px 0 8px; }
-    .step-card p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-
-    .qr-wrap {
-      background: #fff; border-radius: 14px; padding: 14px;
-      text-align: center; margin: 12px 0;
-    }
-    .qr-wrap img { width: 200px; height: 200px; display: block; margin: 0 auto; }
-    .upi-box {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #1b1812; border: 1px dashed var(--gold);
-      border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 13px;
-    }
-    .copy-btn {
-      background: var(--gold); color: #111; border: none;
-      border-radius: 6px; padding: 5px 10px; font-weight: 800; font-size: 11px; cursor: pointer;
-    }
-    .app-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
-    .app-chips span {
-      font-size: 11px; border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 99px; color: var(--muted);
-    }
-
-    label { display: block; font-size: 12px; color: var(--gold); font-weight: 700; margin: 12px 0 4px; }
-    input {
-      width: 100%; background: #0c0b09; border: 1px solid var(--border);
-      color: var(--text); border-radius: 10px; padding: 11px 12px; font-size
-    
+    const nEl=document.getElementById("n"), pEl=document.getElementById("p"), uEl=document.getElementById("u");
+    pick(plan,amt);
+  </script>
+</body>
+</html>

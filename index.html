@@ -1,3 +1,4 @@
+cd ~/Zara-ai && cat << 'EOF' > index.html
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -66,10 +67,12 @@
     <div class="popup-box">
       <div class="logo" style="margin:0 auto 12px;width:42px;height:42px;font-size:20px;">Z</div>
       <h2>YouTube Channel Subscribe Kar Lo Dost!</h2>
-      <p>ZARA AI Store kholne se pehle hamara YouTube channel subscribe karo taaki naye updates aur APK guide milti rahe.</p>
-      <button type="button" class="btn-yt" onclick="openYouTubeApp()">
+      <p>ZARA AI Store kholne se pehle <b>@ZARA-A-I</b> channel subscribe karo taaki naye updates aur APK guide milti rahe.</p>
+      <a class="btn-yt"
+         href="intent://www.youtube.com/@ZARA-A-I#Intent;scheme=https;package=com.google.android.youtube;end;"
+         onclick="unlockSite()">
         1. YouTube App Mein Subscribe Karo
-      </button>
+      </a>
       <button type="button" id="continueBtn" class="btn-continue" onclick="closePopup()" disabled>
         2. Maine Subscribe Kar Liya — Site Kholo
       </button>
@@ -133,25 +136,12 @@
 
   <script>
     const UPI = "9125711458@ybl";
-    const YT_HANDLE = "YOUR_CHANNEL_HANDLE"; // Bina @ ke apna handle daalo
-    const YT_WEB_URL = `https://www.youtube.com/@${YT_HANDLE}?sub_confirmation=1`;
     let plan = "ZARA AI Full", amt = 4999;
 
     function unlockSite() {
       const btn = document.getElementById("continueBtn");
       btn.disabled = false;
       btn.classList.add("unlocked");
-    }
-
-    function openYouTubeApp() {
-      unlockSite();
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (isAndroid) {
-        const intentUrl = `intent://www.youtube.com/@${YT_HANDLE}?sub_confirmation=1#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(YT_WEB_URL)};end`;
-        window.location.href = intentUrl;
-      } else {
-        window.open(YT_WEB_URL, "_blank", "noopener,noreferrer");
-      }
     }
 
     function closePopup() {
@@ -190,3 +180,6 @@
   </script>
 </body>
 </html>
+EOF
+git add index.html && git commit -m "Set YT app intent for @ZARA-A-I" && git push origin main
+  
